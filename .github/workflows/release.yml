@@ -1,0 +1,16 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: Little-Princess-Studio/medot-official-plugin-registry/.github/workflows/publish-plugin.yml@main
+    with:
+      plugin_name: 'Google Nano Banana'
+      plugin_description: 'Google Gemini Nano Banana image generation models and adapters for Medot.'
+      target: 'any'
+    secrets: inherit
